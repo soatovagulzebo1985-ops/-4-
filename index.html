@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supreme Mega 3D Portfolio | Next-Gen Experience</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;400;700;900&family=Syncopate:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* === 1. STYLE SECTION (CSS) === */
+        :root {
+            --accent: #00ffaa;
+            --accent-glow: rgba(0, 255, 170, 0.5);
+            --bg-deep: #050508;
+            --glass: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.1);
+            --font-main: 'Outfit', sans-serif;
+            --font-title: 'Syncopate', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: none;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: #fff;
+            font-family: var(--font-main);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Custom Cursor */
+        #cursor {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: #fff;
+            border-radius: 50%;
+            z-index: 10001;
+            pointer-events: none;
+            transition: transform 0.1s;
+        }
+
+        #cursor-follower {
+            position: fixed;
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--accent);
+            border-radius: 50%;
+            z-index: 10000;
+            pointer-events: none;
+            transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* Main 3D Canvas */
+        #main-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 30px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-family: var(--font-title);
+            font-weight: 700;
+            letter-spacing: 10px;
+            font-size: 1.2rem;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #fff;
+            font-size: 0.65rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 700;
+            opacity: 0.6;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 1;
+            color: var(--accent);
+        }
+
+        /* Hero Section */
+        section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 100px 10%;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 1000px;
+            z-index: 2;
+        }
+
+        .hero-label {
+            font-family: var(--font-title);
+            color: var(--accent);
+            font-size: 0.8rem;
+            letter-spacing: 10px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        h1 {
+            font-family: var(--font-title);
+            font-size: clamp(3rem, 8vw, 6rem);
+            line-height: 1.1;
+            font-weight: 700;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+        }
+
+        .hero-p {
+            font-size: 1.4rem;
+            color: #aaa;
+            max-width: 600px;
+            line-height: 1.6;
+            margin-bottom: 50px;
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            display: flex;
+            gap: 60px;
+            margin-top: 80px;
+        }
+
+        .stat-item h4 {
+            font-family: var(--font-title);
+            font-size: 2.5rem;
+            color: var(--accent);
+        }
+
+        .stat-item p {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0.6;
+        }
+
+        /* Grid System */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            width: 100%;
+        }
+
+        .glass-card {
+            background: var(--glass);
+            border: 1px solid var(--border);
+            padding: 60px 40px;
+            backdrop-filter: blur(20px);
+            transition: 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .glass-card:hover {
+            background: rgba(0, 255, 170, 0.05);
+            border-color: var(--accent);
+            transform: translateY(-20px);
+        }
+
+        .card-icon {
+            font-size: 3.5rem;
+            margin-bottom: 30px;
+            color: var(--accent);
+        }
+
+        /* Experience Section */
+        .timeline {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 2px;
+            background: var(--border);
+            top: 0; bottom: 0; left: 50%;
+        }
+
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+        }
+
+        .timeline-item.left { left: 0; }
+        .timeline-item.right { left: 50%; }
+
+        .timeline-content {
+            padding: 30px;
+            background: var(--glass);
+            border: 1px solid var(--border);
+        }
+
+        /* Portfolio Items */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 50px;
+            width: 100%;
+        }
+
+        .project-card {
+            position: relative;
+            height: 500px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .project-img-container {
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            transition: 1.5s cubic-bezier(0.19, 1, 0.22, 1);
+            filter: grayscale(1) brightness(0.4);
+        }
+
+        .project-card:hover .project-img-container {
+            transform: scale(1.1);
+            filter: grayscale(0) brightness(0.8);
+        }
+
+        .project-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 50px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+        }
+
+        /* Testimonials */
+        .testimonial-slider {
+            width: 100%;
+            max-width: 800px;
+            text-align: center;
+            margin: 0 auto;
+        }
+
+        .testimonial-text {
+            font-size: 2rem;
+            font-style: italic;
+            margin-bottom: 30px;
+            font-weight: 200;
+        }
+
+        /* Contact Section */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 100px;
+            width: 100%;
+        }
+
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 20px;
+            background: var(--glass);
+            border: 1px solid var(--border);
+            color: #fff;
+            margin-bottom: 20px;
+            font-family: var(--font-main);
+        }
+
+        .btn-large {
+            padding: 25px 50px;
+            background: var(--accent);
+            color: #000;
+            font-family: var(--font-title);
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-block;
+            transition: 0.4s;
+        }
+
+        .btn-large:hover {
+            box-shadow: 0 0 50px var(--accent-glow);
+            transform: scale(1.05);
+        }
+
+        footer {
+            padding: 100px 10%;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        @media (max-width: 992px) {
+            .contact-container, .project-grid { grid-template-columns: 1fr; }
+            .timeline::after { left: 31px; }
+            .timeline-item { width: 100%; padding-left: 70px; padding-right: 25px; }
+            .timeline-item.right { left: 0%; }
+            nav { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="cursor"></div>
+    <div id="cursor-follower"></div>
+
+    <canvas id="main-canvas"></canvas>
+
+    <nav>
+        <a href="#" class="logo">ULTRA.3D</a>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#works">Works</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home">
+            <div class="hero-content">
+                <span class="hero-label">Leading the Digital Era</span>
+                <h1>Crafting<br>Future <span style="color: var(--accent);">Realities</span></h1>
+                <p class="hero-p">Bizning missiyamiz — dizayn va kodlash chegaralarini yengib o'tib, unutilmas interaktiv tajribalarni taqdim etish.</p>
+                
+                <div class="stats-bar">
+                    <div class="stat-item">
+                        <h4>150+</h4>
+                        <p>Projects Done</p>
+                    </div>
+                    <div class="stat-item">
+                        <h4>45</h4>
+                        <p>Global Awards</p>
+                    </div>
+                    <div class="stat-item">
+                        <h4>10y</h4>
+                        <p>Experience</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services">
+            <div style="width:100%">
+                <h2 style="font-family: var(--font-title); font-size: 3rem; margin-bottom: 60px;">Solutions.</h2>
+                <div class="grid">
+                    <div class="glass-card">
+                        <i class="fas fa-vr-cardboard card-icon"></i>
+                        <h3 class="card-title">Virtual Reality</h3>
+                        <p>Brauzer ichida to'liq 360 darajali va VR-ga tayyor muhitlarni yaratamiz.</p>
+                    </div>
+                    <div class="glass-card">
+                        <i class="fas fa-code card-icon"></i>
+                        <h3 class="card-title">Next-Gen Web</h3>
+                        <p>React, Three.js va WebGL texnologiyalari orqali yuqori tezlikdagi web-ilovalari.</p>
+                    </div>
+                    <div class="glass-card">
+                        <i class="fas fa-bezier-curve card-icon"></i>
+                        <h3 class="card-title">UI/UX Motion</h3>
+                        <p>Foydalanuvchi har bir harakatidan zavq oladigan dinamik interfeyslar.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio Works -->
+        <section id="works" style="flex-direction: column; align-items: flex-start;">
+            <h2 style="font-family: var(--font-title); font-size: 3rem; margin-bottom: 60px;">Selected Works.</h2>
+            <div class="project-grid">
+                <div class="project-card">
+                    <div class="project-img-container" style="background-image: url('https://images.unsplash.com/photo-1614850523296-d8c1af93d400?q=80&w=2000&auto=format&fit=crop');"></div>
+                    <div class="project-overlay">
+                        <h3 style="font-family: var(--font-title);">Cyber Sphere</h3>
+                        <p>AI-driven analytics dashboard.</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-img-container" style="background-image: url('https://images.unsplash.com/photo-1633167606207-d840b5070fc2?q=80&w=2000&auto=format&fit=crop');"></div>
+                    <div class="project-overlay">
+                        <h3 style="font-family: var(--font-title);">Titan VR</h3>
+                        <p>Immersive architectural visualization.</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-img-container" style="background-image: url('https://images.unsplash.com/photo-1614728263952-84ea256f9679?q=80&w=2000&auto=format&fit=crop');"></div>
+                    <div class="project-overlay">
+                        <h3 style="font-family: var(--font-title);">Nebula UI</h3>
+                        <p>Cloud management mobile app.</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-img-container" style="background-image: url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=2000&auto=format&fit=crop');"></div>
+                    <div class="project-overlay">
+                        <h3 style="font-family: var(--font-title);">Quantum OS</h3>
+                        <p>Futuristic desktop operating system.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience/Timeline -->
+        <section id="experience">
+            <div style="width:100%">
+                <h2 style="font-family: var(--font-title); font-size: 3rem; margin-bottom: 60px; text-align: center;">Journey.</h2>
+                <div class="timeline">
+                    <div class="timeline-item left">
+                        <div class="timeline-content">
+                            <h4 style="color: var(--accent);">2022 - Present</h4>
+                            <h3>Senior Creative Lead</h3>
+                            <p>Global tech kompaniyalari uchun yirik 3D ekotizimlar ishlab chiqish.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item right">
+                        <div class="timeline-content">
+                            <h4 style="color: var(--accent);">2019 - 2022</h4>
+                            <h3>Interactive Developer</h3>
+                            <p>WebGL va interaktiv animatsiyalar ustida ishlash.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item left">
+                        <div class="timeline-content">
+                            <h4 style="color: var(--accent);">2017 - 2019</h4>
+                            <h3>UI/UX Designer</h3>
+                            <p>Foydalanuvchi interfeyslari va vizual brending yaratish.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonial -->
+        <section id="testimonials">
+            <div class="testimonial-slider">
+                <p class="testimonial-text">"Ushbu studiya bilan ishlash bizning raqamli brendimizni butunlay yangi darajaga olib chiqdi. Vizual effektlar shunchaki daxshat!"</p>
+                <h4 style="font-family: var(--font-title); color: var(--accent);">Elon Maskov</h4>
+                <p style="opacity:0.5; text-transform:uppercase; font-size: 0.7rem; margin-top:10px;">CEO @ FutureX</p>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact">
+            <div class="contact-container">
+                <div>
+                    <h2 style="font-family: var(--font-title); font-size: 4rem; line-height: 1;">Let's<br>Talk.</h2>
+                    <p style="font-size: 1.2rem; color: #888; margin-top: 30px;">Yangi g'oya bormi? Keling, uni birgalikda haqiqatga aylantiramiz.</p>
+                    <div style="margin-top: 50px;">
+                        <p style="margin-bottom: 10px;"><i class="fas fa-envelope" style="color: var(--accent);"></i> hello@ultra3d.com</p>
+                        <p><i class="fas fa-phone" style="color: var(--accent);"></i> +998 90 123 45 67</p>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <input type="text" placeholder="Full Name">
+                    <input type="email" placeholder="Email Address">
+                    <textarea rows="5" placeholder="Project Description"></textarea>
+                    <a href="#" class="btn-large">Send Inquiry</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="logo">ULTRA.3D</div>
+        <p style="opacity: 0.3; font-size: 0.7rem; letter-spacing: 2px;">© 2024 SUPREME CREATIVE AGENCY. TASHKENT, UZBEKISTAN.</p>
+        <div class="socials" style="display: flex; gap: 20px;">
+            <a href="#" style="color: #fff;"><i class="fab fa-instagram"></i></a>
+            <a href="#" style="color: #fff;"><i class="fab fa-linkedin"></i></a>
+            <a href="#" style="color: #fff;"><i class="fab fa-behance"></i></a>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <script>
+        /* === 3. SCRIPT SECTION (JS) === */
+
+        // Custom Cursor
+        const cursor = document.getElementById('cursor');
+        const follower = document.getElementById('cursor-follower');
+        
+        document.addEventListener('mousemove', (e) => {
+            const { clientX, clientY } = e;
+            cursor.style.transform = `translate(${clientX}px, ${clientY}px)`;
+            follower.style.transform = `translate(${clientX - 16}px, ${clientY - 16}px)`;
+        });
+
+        // Three.js Advanced Scene
+        let scene, camera, renderer, mainObj, ring, particles;
+
+        function init() {
+            scene = new THREE.Scene();
+            camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            
+            renderer = new THREE.WebGLRenderer({
+                canvas: document.getElementById('main-canvas'),
+                antialias: true,
+                alpha: true
+            });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(window.devicePixelRatio);
+
+            // 1. Central Complex Object (Torus Knot)
+            const geometry = new THREE.TorusKnotGeometry(10, 3, 100, 16);
+            const material = new THREE.MeshPhongMaterial({
+                color: 0x00ffaa,
+                wireframe: true,
+                transparent: true,
+                opacity: 0.15,
+                shininess: 100
+            });
+            mainObj = new THREE.Mesh(geometry, material);
+            scene.add(mainObj);
+
+            // 2. Outer Ring
+            const ringGeo = new THREE.TorusGeometry(25, 0.1, 16, 100);
+            const ringMat = new THREE.MeshBasicMaterial({ color: 0x00ffaa, transparent: true, opacity: 0.1 });
+            ring = new THREE.Mesh(ringGeo, ringMat);
+            ring.rotation.x = Math.PI / 2;
+            scene.add(ring);
+
+            // 3. Dense Galaxy Particles
+            const pCount = 15000;
+            const pPositions = new Float32Array(pCount * 3);
+            for(let i = 0; i < pCount * 3; i++) {
+                pPositions[i] = (Math.random() - 0.5) * 250;
+            }
+            const pGeo = new THREE.BufferGeometry();
+            pGeo.setAttribute('position', new THREE.BufferAttribute(pPositions, 3));
+            const pMat = new THREE.PointsMaterial({ size: 0.05, color: 0xffffff, transparent: true, opacity: 0.3 });
+            particles = new THREE.Points(pGeo, pMat);
+            scene.add(particles);
+
+            // Lights
+            const pLight1 = new THREE.PointLight(0x00ffaa, 2);
+            pLight1.position.set(20, 30, 40);
+            const pLight2 = new THREE.PointLight(0x0088ff, 2);
+            pLight2.position.set(-20, -30, 40);
+            scene.add(pLight1, pLight2, new THREE.AmbientLight(0xffffff, 0.1));
+
+            camera.position.z = 60;
+        }
+
+        let scrollY = window.scrollY;
+        let mouseX = 0, mouseY = 0;
+
+        window.addEventListener('scroll', () => {
+            scrollY = window.scrollY;
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            mouseX = (e.clientX / window.innerWidth) - 0.5;
+            mouseY = (e.clientY / window.innerHeight) - 0.5;
+        });
+
+        function animate() {
+            requestAnimationFrame(animate);
+            const time = Date.now() * 0.0005;
+
+            // Object movement based on scroll
+            mainObj.rotation.y = scrollY * 0.002;
+            mainObj.rotation.z = scrollY * 0.001;
+            mainObj.position.y = Math.sin(time) * 2;
+
+            ring.rotation.z += 0.001;
+            ring.position.y = -scrollY * 0.05; // Parallax ring move
+
+            // Particles flow
+            particles.rotation.y = time * 0.05;
+            particles.position.y = scrollY * 0.08;
+
+            // Smooth Camera Follow
+            camera.position.x += (mouseX * 30 - camera.position.x) * 0.05;
+            camera.position.y += (-mouseY * 30 - camera.position.y) * 0.05;
+            camera.lookAt(scene.position);
+
+            renderer.render(scene, camera);
+        }
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        init();
+        animate();
+
+        // Reveal on Scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.glass-card, .project-card, .timeline-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(50px)';
+            el.style.transition = '1s cubic-bezier(0.16, 1, 0.3, 1)';
+            observer.observe(el);   
+        });
+    </script>
+</body>
+</html>
